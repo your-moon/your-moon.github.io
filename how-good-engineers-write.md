@@ -1,153 +1,145 @@
 # How Good Engineers Write
 
-*On reading Julia Evans, Dan Luu, and Robert Nystrom.*
+*On reading Robert Nystrom, Julia Evans and Dan Luu.*
 
-In my [first post about building a programming language](https://your-moon.github.io/s1-1-interpreter/), I wrote that it took me three years to understand how "Hello World" ends up on the screen.
+I wanted to write about three engineers whose writing I really like. Robert Nystrom, Julia Evans and Dan Luu.
 
-There's one thing I left out.
+To explain what I like about Robert's writing, I have to show you something I wrote myself.
 
-Here's the line from my own version of Hello World. I wrote it in Mon, a language I built with Mongolian keywords. «Өдрийн мэнд» means "Good day".
+When I was working on my diploma project, I had a few questions. I wrote them down in the [README](https://github.com/your-moon/mon_lang/blob/234f51a75bbcef37fe6a4a571e4d8ba9504a27de/README.md#L15).
 
-```
-мөр_хэвлэх("Өдрийн мэнд");
-```
+> Do i have to write lexer by myself?
 
-When I finished typing this line I could already see «Өдрийн мэнд» on my screen.
+I asked this on January 2, 2025. On January 5, I [answered my own question](https://github.com/your-moon/mon_lang/commit/39795e6f0fd1817120cb37c8df203c5a1928ae7e).
 
-I hadn't even run the program yet.
+> Yes. Because that makes me understand the part of compiler
 
-Of course I could see it. I was the one who typed it. But if you asked me to explain what happened from the moment I pressed the first key until I saw the letter `Ө` in my editor, I'd have to go and read quite a few things again.
+Another question was whether I should use an existing compiler backend so that the language would work on different CPU architectures.
 
-What does this have to do with writing?
+I had an answer for this one too.
 
-Well, I wanted to write about three engineers whose blogs and books I really enjoy reading. I went back to one of Julia Evans's posts and immediately realized I'd skipped half of my own question.
+> Maybe
 
-## Julia
+Very helpful.
 
-If I asked you what happens when you type `ls` in a terminal, where would you start?
+The project was [Mon](https://github.com/your-moon/mon_lang), a programming language with Mongolian keywords. A lexer is the part that reads something like `буц 0` and figures out that `буц` is a keyword and `0` is a number.
 
-I'd probably start with the shell. It has to find the `ls` executable somewhere, create a process, run it, and so on.
+If you've read [my post about Cecile](https://your-moon.github.io/s1-1-interpreter/) you've probably noticed something.
 
-I've already pressed Enter.
+Hadn't I already built a programming language by then?
 
-Julia Evans is [still on the letter `l`](https://jvns.ca/blog/2022/07/20/pseudoterminals/).
+Yes. I started working on Cecile in 2023.
 
-She was working on a terminal that ran inside a browser and wanted to know what the browser and the server were sending each other. So she logged the bytes going in both directions. Here's the very beginning of her log.
-
-```
-sent: "l"
-recv: "l"
-```
-
-Why did it send me back my own `l`?
-
-In her terminal, that's how the browser knows it should display the letter. If the connection is slow enough, you can actually sit there waiting for the letter you just typed to come back from another computer.
-
-Now go back to her very first sentence.
-
-> I’ve been confused about what’s going on with terminals for a long time.
-
-How often do you get to read something like that from the person who's about to explain it to you?
-
-I think if I were writing the same post, I'd have waited until I understood how the whole thing worked. Then I'd have drawn a picture of a terminal, a pseudoterminal and a shell, connected them with arrows and explained what each one does.
-
-I know myself well enough to know I'd have spent quite a bit of time on those arrows.
-
-And I might have completely forgotten to mention that at one point I didn't even know who was displaying the `l`. Which, for me, was the most interesting part of the whole explanation.
-
-## Dan
-
-Okay, let's get rid of the network. How long does it take for a letter to appear in a terminal on your own computer?
-
-Dan Luu had a feeling that the computers he used as a kid responded faster than the ones he was using years later. I think a lot of us have had this feeling. I can imagine spending a whole evening arguing about why this happens without ever checking whether it actually does.
-
-He carried a high-speed camera around for a few months and [measured it](https://danluu.com/input-lag/).
-
-Here are a few rows from his table.
-
-| Computer | Time |
-| --- | ---: |
-| Apple IIe (1983) | 30&nbsp;ms |
-| MacBook Pro (2014) | 100&nbsp;ms |
-| Packet around the world | 190&nbsp;ms |
-| PowerSpec G405 (Windows, 2017) | 200&nbsp;ms |
-
-Read the third one again.
-
-That's how long it took a packet to go from New York through Tokyo and London and back to New York. Dan put it in there for comparison.
-
-I love that it's in the table. Exactly where it belongs, sorted by latency.
-
-Of course, the first thing I want to know is what was running on that last computer. If you open the full table you'll find the same machine running Linux twice, once at 170 ms and once at 90 ms with a 60 Hz display. Then there's another computer he tried at four different refresh rates.
-
-By now I'm wondering how far down you have to press a key before it registers. And how would you even measure that?
-
-Well, [he wrote about keyboards too](https://danluu.com/keyboard-latency/).
-
-One thing that surprised me is that Dan and Julia started blogging seriously in the same month. By the end of 2017 they'd written [roughly the same number of words](https://danluu.com/writing-non-advice/). Julia had written about ten times as many posts.
-
-Of course I found out about this while reading Dan's post about writing. Even when he's explaining how differently two people write, he's gone and measured it.
+So why was I asking this in 2025?
 
 ## Bob
 
-I've already recommended Robert Nystrom's *Crafting Interpreters* on this blog. I went back to see [what I'd written about it](https://your-moon.github.io/s1-1-interpreter/#the-book-crafting-interpreters).
-
-> It's easy for readers to follow, it's full of hand-drawn diagrams, and — rare for a technical book — it's genuinely *fun* to read.
-
-"Easy to follow."
-
-I went on to explain what you build in each half of the book. I completely forgot to mention one of the things that made it so easy to follow.
-
-Somewhere in the [introduction](https://craftinginterpreters.com/introduction.html) there's a small example of how the code in the book is laid out. This is the part I want you to look at.
+Let me show you something from Robert's book, [*Crafting Interpreters*](https://craftinginterpreters.com/scanning.html). In the chapter on scanning (a scanner is another name for a lexer), he uses this regular expression to match a variable name.
 
 ```
-lox/Scanner.java
-in scanToken()
-replace 1 line
+[a-zA-Z_][a-zA-Z_0-9]*
 ```
 
-If you've ever followed a programming tutorial you probably know why I'm so happy about these three lines.
+And here's what I had in the [very first commit of Cecile](https://github.com/your-moon/Cecile/blob/2a1f89d92cdc4b0b18533c6476c25b334cde2975/src/lexer.rs#L16-L17).
 
-Where do I put this function?
-
-Am I supposed to delete the one we wrote earlier?
-
-Or was I supposed to have created another file somewhere?
-
-And of course you go back and read the whole thing again because you're pretty sure you missed something. Sometimes you did. Sometimes the author just forgot to tell you.
-
-Now imagine doing this for a whole programming language. Twice. Once in Java and once in C.
-
-Bob even has you write code he knows perfectly well you're going to delete later. Why would he do that?
-
-Because in the meantime you want to run the thing and see if it works.
-
-I don't think I would've appreciated how important that was before I tried building [Cecile](https://your-moon.github.io/s1-1-interpreter/). At the time I was a second-year student. I had no work experience and was looking for something interesting to build so I'd have something to show when I applied for a job. I barely knew the difference between a compiler and an interpreter.
-
-Had somebody handed me the entire source code of a working interpreter then, I honestly wouldn't have known where to start.
-
-## So what makes them good writers?
-
-I was going to say they explain complicated things in a way that's easy to understand.
-
-Which is more or less what I wrote about Robert's book the first time. And it still doesn't explain much.
-
-I think what I like about all three of them is how much time they're willing to spend on the exact part I'd have skipped.
-
-I'd have started explaining `ls` after I pressed Enter. I'd have happily given you my opinion on why computers are getting slower. And once my interpreter worked, I'd have shown you the code I ended up with.
-
-Actually, [that's exactly what I did](https://your-moon.github.io/s1-1-interpreter/#does-it-actually-run-heres-cecile-working).
-
-I showed you a guessing game I wrote in Cecile. You enter a number and if it's smaller than the number the computer picked, it prints this.
-
-```
-too low
+```rust
+#[regex("[a-zA-Z_][a-zA-Z0-9_]*", cecile_identifier)]
+Identifier(String),
 ```
 
-The first time it printed those two words I just sat there grinning.
+Almost the same thing. I used a Rust library called Logos. I told it what an identifier looked like, what a number looked like and so on, and it generated the lexer for me.
 
-But how much of Cecile did I have to write before I could run *anything*? What was the very first program I got it to run?
+Now I was building another language, partly to understand how a compiler works. If I keep using libraries for the parts I don't understand, when am I going to understand them?
 
-Those are probably the first two questions I'd have asked as a second-year student.
+Go back to Robert's book and read the few paragraphs after that regular expression. He tells you about two tools, Lex and Flex, that can generate a scanner for you. Then he explains why we're going to write it ourselves anyway. We want to understand how it works.
 
-Somehow I forgot to write about it.
+More or less the answer I gave myself on January 5.
+
+In my [previous post](https://your-moon.github.io/s1-1-interpreter/#the-book-crafting-interpreters) I said the book was easy to follow. I didn't really explain why.
+
+I had to go through two of my own GitHub repositories to explain to you why I had that question. Robert knew exactly where in the chapter I'd ask it.
+
+## Julia
+
+Julia Evans wanted to know [which bytes get sent when you press a key in a terminal](https://jvns.ca/blog/2022/07/20/pseudoterminals/). In the terminal she was working on, pressing Home sent these three.
+
+```
+\x1b[H
+```
+
+`\x1b` is Escape. The other two are just `[` and `H`.
+
+Now, can I press Escape, then `[`, then `H` myself?
+
+She tries it. The cursor goes to the beginning of the line, exactly as if she'd pressed Home.
+
+Then she tries the same thing in fish, the shell on her computer. She presses Escape, then `[`, and a `[` appears on the screen.
+
+This is where it gets interesting. How is the shell supposed to know whether I pressed Escape because I wanted to press Escape, or whether I'm about to send it two more bytes?
+
+It waits.
+
+Apparently you have to be quite fast to type a Home key by hand. After asking a friend about it, Julia increases the timeout to one second and now it works.
+
+If I were writing that post I'd probably have gone back and added one sentence at the beginning.
+
+*If you're using fish, set the timeout to one second before you try this.*
+
+Very helpful of me, of course. Now you won't see the `[` and you'll have no idea why I asked you to change the timeout.
+
+## Dan
+
+Dan Luu wanted to know if the computers he used as a kid were actually more responsive or if he was just remembering them that way. So he carried a high-speed camera around for a few months and [measured how long it took for a character to appear on the screen](https://danluu.com/input-lag/) after he pressed a key.
+
+An Apple IIe from 1983 took 30 milliseconds. A MacBook Pro from 2014 took 100.
+
+Of course those are the two numbers I'd pick if I wanted to tell you how slow modern computers have become.
+
+But look at these three rows from the same table. All three are measurements of the same computer.
+
+| PowerSpec G405 | Time |
+| --- | ---: |
+| Windows | 200&nbsp;ms |
+| Linux | 170&nbsp;ms |
+| Linux, 60 Hz | 90&nbsp;ms |
+
+What happened between the last two?
+
+I had to go all the way down to the appendix. The integrated graphics on that computer only had HDMI output, and the particular monitor he connected to it only ran at 30 Hz over HDMI. For the 60 Hz test he put in a cheap graphics card.
+
+I started reading about computers from the 1980s and somehow ended up interested in which port this guy connected his monitor to.
+
+That's an 80 ms difference on the same machine. The difference between those two computers manufactured 31 years apart was 70 ms.
+
+So how much of that 70 ms difference can I attribute to the age of the computers?
+
+This is why I like Dan's long posts. I can take two numbers out of his post and make a very convincing argument. I have a much harder time doing it if you read the rest of his post too.
+
+---
+
+I just realized I did the same thing at the beginning of this post.
+
+I showed you the question I asked on January 2 and the answer I wrote on January 5.
+
+What was I doing on January 3 and 4?
+
+Here's [the whole `lex` function on January 2](https://github.com/your-moon/mon_lang/blob/234f51a75bbcef37fe6a4a571e4d8ba9504a27de/src/lexer/lexer.zig#L11-L16). I was writing Mon in Zig at the time.
+
+```zig
+pub fn lex(expr: []const u8) !Token {
+    const stdout = std.io.getStdOut().writer();
+    _ = try stdout.write(expr);
+    std.debug.print(@tagName(Token.Let), .{});
+    return Token.Let;
+}
+```
+
+In [`main`](https://github.com/your-moon/mon_lang/blob/234f51a75bbcef37fe6a4a571e4d8ba9504a27de/src/main.zig#L7) I passed in `"hi"`. It returned `Let`.
+
+What about `"0"`? Also `Let`. `"+"`? `Let`.
+
+On [January 3](https://github.com/your-moon/mon_lang/commit/dcee8e1df5f7ddabd7e2da1da038d2ab42862c9f) I removed the Zig code and started again in C. By the evening of [January 4](https://github.com/your-moon/mon_lang/blob/22b6f0a06868d7ff55371c4783f31c2616a5c059/scanner.c) I could give it `1+1` and it could tell me that the first `1` was a number, `+` was an operator and the second `1` was also a number.
+
+Nothing much. But I had written that part myself.
+
+And on January 5 I went back to the README to tell myself that yes, I should write it myself.
