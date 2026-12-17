@@ -30,6 +30,7 @@ BLURB = UI["en"]["blurb"]
 
 # Order shown on the index. (file, series, lang, date[, slug of the same post in the other language])
 POSTS = [
+    ("how-good-engineers-write.md", "Essays", "en", "2026-12-17"),
     ("craft-1-complexity.md", "Craft", "en", "2026-10-08"),
     ("craft-2-tests.md", "Craft", "en", "2026-10-08"),
     ("craft-3-existing-code.md", "Craft", "en", "2026-10-08"),
